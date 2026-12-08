@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+    <!-- Fichier CSS du dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {# Page retournée par la route /dataJson avec render_template (slides 113 et 139) #}
+    <div id="table_container" class="page_form">
+        <h2>Console Tableau</h2>
+
+        {# JSON encodé dans app.py avec json.dumps (slide 33) : il contient les 3 variables data (persons), lignes et points #}
+        {# Les doubles accolades affichent la variable "donnees_json" (slides 134 et 140) #}
+        <p id="json_data" class="json_data">{{ donnees_json }}</p>
+
+        <div id="container_btn">
+            <!-- Bouton Retour : retour à la route "/" (index) -->
+            <a class="btn-blue" href="/">Retour</a>
+        </div>
+    </div>
+
+    <script>
+        // Affichage du JSON dans la console du navigateur (touche F12).
+        // On relit le texte du paragraphe #json_data (déjà rempli par Flask avec le JSON),
+        // puis JSON.parse reconstruit l'objet (JavaScript : TP4 ; querySelector : slides 75 à 77).
+        const donnees = JSON.parse(document.querySelector("#json_data").textContent);
+        console.log(donnees);
+    </script>
+</body>
+</html>

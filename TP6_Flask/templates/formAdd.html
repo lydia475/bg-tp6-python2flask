@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+    <!-- Fichier CSS du dossier "static" (slide 115) -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    {# Page d'insertion retournée par la route /formAdd avec render_template (slides 113 et 116) #}
+    <div id="table_container" class="page_form">
+        <h2>Ajouter une personne</h2>
+
+        {# Condition Jinja : le message d'erreur n'est affiché que si app.py en a envoyé un (slides 35 et 139) #}
+        {% if erreur %}
+        <p class="erreur">{{ erreur }}</p>
+        {% endif %}
+
+        <!--
+            Formulaire (slides 120 à 122 et 131) :
+            - action="/addPerson" : route Flask qui recevra les données
+            - method="POST"       : méthode HTTP d'envoi (slides 130 et 131)
+            Les attributs name (nom, prenom, points) sont ceux lus avec request.form dans app.py (slide 132)
+        -->
+        <form id="formAdd" action="/addPerson" method="POST">
+            <div class="form_group">
+                <label class="form_label" for="form_nom">Nom:</label>
+                <input type="text" id="form_nom" class="form_field" name="nom" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_prenom">Prénom:</label>
+                <input type="text" id="form_prenom" class="form_field" name="prenom" required>
+            </div>
+            <div class="form_group">
+                <label class="form_label" for="form_points">Points:</label>
+                <input type="number" id="form_points" class="form_field" name="points" min="0" step="1" required>
+            </div>
+
+            <div id="container_btn">
+                <!-- Bouton Ajouter : envoie le formulaire vers /addPerson -->
+                <button type="submit" class="btn-blue">Ajouter</button>
+                <!-- Bouton Annuler : retour à la route "/" (index) sans rien envoyer -->
+                <a class="btn-blue" href="/">Annuler</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
